@@ -44,6 +44,9 @@ export const metadata: Metadata = {
       "Frontend Developer specializing in pixel-accurate, accessible interfaces using Next.js, React, and TypeScript. Explore my portfolio and get in touch today!",
     creator: "@Dheecodes",
   },
+  verification: {
+    google: 'UVrMMM_sQeR2yx9y0ZmGvPOVMA9VaB8C0mhODHPue9s',
+  },
 };
 
 export default function RootLayout({
