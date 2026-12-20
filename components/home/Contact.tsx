@@ -3,10 +3,10 @@
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, useReducedMotion } from "framer-motion";
-import { SectionShell } from "./SectionShell";
-import { Socials } from "../ui/Socials";
-import { InputField, MessageField } from "../ui/ContactField";
-import { ContactAddress } from "../ui/ContactAddress";
+import { SectionShell } from "./section-shell";
+import { Socials } from "../ui/socials";
+import { InputField, MessageField } from "../ui/contact-field";
+import { ContactAddress } from "../ui/contact-address";
 import { Send } from "lucide-react";
 import { fadeLeft, fadeRight } from "@/lib/motionVariants";
 
@@ -115,4 +115,4 @@ export const Contact = () => {
       </div>
     </SectionShell>
   );
-}
+};

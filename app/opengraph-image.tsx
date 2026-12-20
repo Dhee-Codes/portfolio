@@ -2,19 +2,18 @@ import { ImageResponse } from "next/og";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 
+export const alt = "Divine E. Obiorah | Frontend Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OGImage() {
-  const gothic = await readFile(
-    join(process.cwd(), "public/fonts/Gothic.ttf"),
-  );
+  const gothic = await readFile(join(process.cwd(), "public/fonts/Gothic.ttf"));
 
   const profileData = await readFile(
     join(process.cwd(), "public/images/profile.png"),
     "base64",
   );
-  
+
   const profileSrc = `data:image/png;base64,${profileData}`;
 
   return new ImageResponse(
@@ -73,14 +72,14 @@ export default async function OGImage() {
           <h1
             style={{
               color: "#f2f4fe",
-              fontSize: 72,
+              fontSize: 70,
               fontWeight: 400,
               lineHeight: 1.2,
               letterSpacing: -2,
               flexDirection: "column",
             }}
           >
-            <span>Divine Obiorah</span>{" "}
+            <span>Divine E. Obiorah</span>{" "}
             <span style={{ color: "#b3bafb", fontSize: 42 }}>
               Frontend Developer
             </span>
@@ -90,7 +89,7 @@ export default async function OGImage() {
               display: "flex",
               flexDirection: "row",
               alignItems: "center",
-              gap: "24",
+              gap: 24,
             }}
           >
             <svg
@@ -102,7 +101,7 @@ export default async function OGImage() {
             >
               <path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" />
             </svg>
-            
+
             <svg
               role="img"
               viewBox="0 0 24 24"
@@ -143,6 +142,7 @@ export default async function OGImage() {
             overflow: "hidden",
           }}
         >
+          {/* eslint-disable @next/next/no-img-element */}
           <img
             src={profileSrc}
             alt=""
@@ -155,32 +155,9 @@ export default async function OGImage() {
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "baseline",
-          gap: "20",
-        }}
-      >
-        <p
-          style={{
-            color: "#f2f4fe",
-            fontSize: 30,
-            maxWidth: "540ch",
-          }}
-        >
-          Aligning design precision with engineering intuition.
-        </p>
-
-        <div
-          style={{ width: 4, height: "72%", backgroundColor: "#818cf8" }}
-        ></div>
-
-        <p style={{ color: "#b3bafb", fontSize: 20 }}>
-          Every spec is a promise. I keep it.
-        </p>
-      </div>
+      <p style={{ color: "#f2f4fe", fontSize: 24, marginTop: "auto" }}>
+        Aligning design precision with engineering intuition.
+      </p>
     </div>,
     {
       ...size,

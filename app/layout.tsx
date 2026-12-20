@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Special_Gothic_Expanded_One, Jost } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 
 const gothic = Special_Gothic_Expanded_One({
   variable: "--font-gothic",
@@ -16,36 +16,40 @@ const jost = Jost({
   subsets: ["latin"],
 });
 
+const description =
+  "Frontend developer building responsive, accessible web applications with Next.js, React and TypeScript.";
+
 export const metadata: Metadata = {
-  title: "Divine Obiorah | Frontend Developer",
-  description:
-    "Frontend Developer specializing in pixel-accurate, accessible interfaces using Next.js, React, and TypeScript. Explore my portfolio and get in touch today!",
+  metadataBase: new URL("https://dheecodes.vercel.app"),
+  title: {
+    default: "Divine E. Obiorah | Frontend Developer",
+    template: "%s | Divine E. Obiorah",
+  },
+  description,
   keywords: [
+    "Divine E. Obiorah",
     "Frontend Developer",
     "Next.js",
     "React",
     "TypeScript",
     "Tailwind CSS",
-    "Divine Obiorah",
   ],
-  authors: [{ name: "Divine Obiorah" }],
+  authors: [{ name: "Divine E. Obiorah" }],
   openGraph: {
-    title: "Divine Obiorah | Frontend Developer",
-    description:
-      "Frontend Developer specializing in pixel-accurate, accessible interfaces using Next.js, React, and TypeScript. Explore my portfolio and get in touch today!",
-    url: "https://dheecodes.vercel.app",
-    siteName: "DheeCodes",
+    title: "Divine E. Obiorah | Frontend Developer",
+    description,
+    url: "/",
+    siteName: "Divine E. Obiorah",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divine Obiorah | Frontend Developer",
-    description:
-      "Frontend Developer specializing in pixel-accurate, accessible interfaces using Next.js, React, and TypeScript. Explore my portfolio and get in touch today!",
+    title: "Divine E. Obiorah | Frontend Developer",
+    description,
     creator: "@Dheecodes",
   },
   verification: {
-    google: 'UVrMMM_sQeR2yx9y0ZmGvPOVMA9VaB8C0mhODHPue9s',
+    google: "UVrMMM_sQeR2yx9y0ZmGvPOVMA9VaB8C0mhODHPue9s",
   },
 };
 

@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "../Logo";
 import { useRouter, usePathname } from "next/navigation";
-import { ModeToggle } from "../ui/ModeToggle";
+import { ModeToggle } from "../ui/mode-toggle";
+import { Logo } from "../logo";
 
 export const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
   { label: "Tech Stack", href: "/#tech-stack" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -19,17 +20,30 @@ const linkClass =
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   const handleHomeClick = (e: React.MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
     router.push("/");
   };
-
-  const pathname = usePathname();
-  const isHome = pathname === "/";
 
   return (
     <>
@@ -43,19 +57,9 @@ export default function Navbar() {
             <ul className="hidden md:flex gap-6 list-none">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  {link.label === "Home" ? (
-                    <Link
-                      href="/"
-                      onClick={handleHomeClick}
-                      className={linkClass}
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <Link href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  )}
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -85,61 +89,41 @@ export default function Navbar() {
         inert={isOpen ? undefined : true}
         aria-modal="true"
         aria-label="Mobile navigation"
-        className={`fixed inset-0 z-100 md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-100 flex flex-col bg-background md:hidden transition-opacity duration-300 ${
           isOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-black/50"
-          onClick={() => setIsOpen(false)}
-          aria-hidden="true"
-        />
-
-        {/* Drawer panel */}
-        <div
-          className={`absolute top-0 right-0 h-full w-4/5 bg-background flex flex-col p-6 gap-6 transition-transform duration-300 ${
-            isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          {/* Close button */}
-          <button
-            onClick={() => setIsOpen(false)}
-            className="self-end"
-            aria-label="Close menu"
+        <div className="flex justify-between items-center px-6 py-4">
+          <Link
+            href="/"
+            onClick={(e) => {
+              setIsOpen(false);
+              handleHomeClick(e);
+            }}
           >
+            <Logo className="w-32 h-auto" />
+          </Link>
+
+          <button onClick={() => setIsOpen(false)} aria-label="Close menu">
             <X className="size-8 p-1 rounded-lg hover:border hover:border-primary hover:text-primary transition-colors" />
           </button>
-
-          <ul className="flex flex-col gap-12 pl-8 pt-12">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                {link.label === "Home" ? (
-                  <Link
-                    href="/"
-                    onClick={(e) => {
-                      setIsOpen(false);
-                      handleHomeClick(e);
-                    }}
-                    className={`${linkClass} text-[1.25rem]`}
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <Link
-                    href={link.href}
-                    className={`${linkClass} text-[1.25rem]`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
+
+        <ul className="flex-1 flex flex-col items-center justify-center gap-10 pb-16">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={`${linkClass} text-2xl`}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );

@@ -1,20 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { LinkBtn, DownloadBtn } from "../ui/Button";
+import { LinkBtn, DownloadBtn } from "../ui/button";
 import { fadeLeft, fadeRight } from "@/lib/motionVariants";
 
 export const About = () => {
-  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-
-  const handleExplore = (e: React.MouseEvent) => {
-    e.preventDefault();
-    router.push("/#projects");
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -29,32 +21,33 @@ export const About = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-sz-lg mb-2 leading-tight">
+        <h2 className="text-sz-lg mb-6 leading-tight">
           Frontend <span className="gradient-highlight">Developer</span>
         </h2>
-        <h3 className="text-primary-light text-sz-md font-medium mb-6">
-          Every spec is a promise. I keep it.
-        </h3>
-        <div className="text-sz-md tracking-wide mb-16">
+        <div className="text-base md:text-lg tracking-wide mb-12">
           <p className="mb-4">
-            My work lives at the intersection of design fidelity and engineering
-            judgment. I focus on bridging the gap between design specs and a
-            functional user experience, especially when the design doesn&apos;t
-            account for the messiness of the real world.
+            My work starts from Figma designs and ends in production code in
+            Next.js, React and TypeScript. My internships have covered marketing
+            sites, dashboards and full web applications.
+          </p>
+          <p className="mb-4">
+            Most of that work involved connecting interfaces to real backends.
+            I&apos;ve consumed REST APIs, implemented authentication with Google
+            OAuth, OTP verification and cookie-based sessions, and managed data
+            flow between server and client. Working through those integrations
+            is what drew me toward the rest of the stack.
           </p>
           <p>
-            I&apos;m in my fourth year of Computer Science at the University of
-            Ibadan. I&apos;ve spent my internships shipping production code in
-            Next.js and TypeScript. What those experiences taught me is that a
-            design is a starting point. The engineering has to handle everything
-            the design didn&apos;t anticipate, the missing screens, the edge
-            cases, the states nobody drew.
+            I&apos;m interested in how an application fits together: how
+            services communicate, how data moves, and the decisions that keep a
+            system dependable as it grows. I&apos;m building toward full-stack
+            development while continuing to ship frontend work. I study Computer
+            Science at the University of Ibadan and graduate in 2027.
           </p>
         </div>
         <div className="flex flex-col lg:flex-row text-center gap-6">
           <LinkBtn
             href="#projects"
-            onClick={handleExplore}
             label="View my projects"
             className="bg-primary"
           />
@@ -84,4 +77,4 @@ export const About = () => {
       </motion.div>
     </section>
   );
-}
+};

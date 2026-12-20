@@ -1,0 +1,16 @@
+export const techIcons: Record<string, { icon: string; invert?: boolean }> = {
+  HTML5: { icon: "devicon:html5" },
+  CSS3: { icon: "devicon:css3" },
+  JavaScript: { icon: "devicon:javascript" },
+  TypeScript: { icon: "devicon:typescript" },
+  "Next.js": { icon: "devicon:nextjs", invert: true },
+  React: { icon: "devicon:react" },
+  "Framer Motion": { icon: "devicon:framermotion", invert: true },
+  "Tailwind CSS": { icon: "devicon:tailwindcss" },
+  "Shadcn UI": { icon: "simple-icons:shadcnui" },
+  Git: { icon: "devicon:git" },
+  GitHub: { icon: "devicon:github", invert: true },
+  Figma: { icon: "devicon:figma" },
+  "VS Code": { icon: "devicon:vscode" },
+  Linux: { icon: "devicon:linux" },
+};

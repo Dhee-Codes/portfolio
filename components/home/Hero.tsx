@@ -36,9 +36,9 @@ export const Hero = () => {
           animate="visible"
           transition={{ duration: 0.6, delay: 1.0 }}
         >
-          I&apos;m Divine Obiorah, a Frontend Developer, I build interfaces from
-          design specs, pixel-accurate where possible, and better where it
-          isn&apos;t.
+          I&apos;m Divine Obiorah, a Frontend developer working with Next.js,
+          React and TypeScript, building responsive, accessible interfaces for
+          production web apps.
         </motion.p>
 
         <motion.div

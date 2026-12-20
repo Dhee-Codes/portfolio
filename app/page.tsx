@@ -1,10 +1,11 @@
 "use client";
 
-import { Hero } from "@/components/home/Hero";
-import { About } from "@/components/home/About";
-import { TechStack } from "@/components/home/TechStack";
-import { Projects } from "@/components/home/Projects";
-import { Contact } from "@/components/home/Contact";
+import { Hero } from "@/components/home/hero";
+import { About } from "@/components/home/about";
+import { Experience } from "@/components/home/experience";
+import { TechStack } from "@/components/home/tech-stack";
+import { Projects } from "@/components/home/projects";
+import { Contact } from "@/components/home/contact";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
+      <Experience />
       <TechStack />
       <Contact />
     </main>

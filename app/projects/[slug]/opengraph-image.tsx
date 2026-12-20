@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 import { getProjectBySlug } from "@/lib/projects";
 
+export const alt = "Project by Divine E. Obiorah";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -71,7 +72,7 @@ export default async function OGImage({
             display: "flex",
             flexDirection: "row",
             alignItems: "flex-start",
-            gap: "96",
+            gap: 96,
           }}
         >
           <h1
@@ -84,7 +85,7 @@ export default async function OGImage({
               flexDirection: "column",
             }}
           >
-            <span>Divine Obiorah</span>{" "}
+            <span>Divine E. Obiorah</span>{" "}
             <span style={{ color: "#b3bafb", fontSize: 24 }}>
               Frontend Developer
             </span>
@@ -98,6 +99,7 @@ export default async function OGImage({
               overflow: "hidden",
             }}
           >
+            {/* eslint-disable @next/next/no-img-element */}
             <img
               src={profileSrc}
               alt=""

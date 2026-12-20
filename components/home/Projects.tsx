@@ -1,9 +1,9 @@
 "use client";
 
 import { getFeaturedProjects } from "@/lib/projects";
-import { SectionShell } from "./SectionShell";
-import { ProjectCard } from "../ui/ProjectCard";
-import { LinkBtn } from "../ui/Button";
+import { SectionShell } from "./section-shell";
+import { ProjectCard } from "../ui/project-card";
+import { LinkBtn } from "../ui/button";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeUp } from "@/lib/motionVariants";
 
@@ -41,4 +41,4 @@ export const Projects = () => {
       </div>
     </SectionShell>
   );
-}
+};

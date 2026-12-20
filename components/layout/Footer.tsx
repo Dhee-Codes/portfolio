@@ -1,5 +1,5 @@
-import { Socials } from "../ui/Socials";
-import { Logo } from "../Logo";
+import { Socials } from "../ui/socials";
+import { Logo } from "../logo";
 
 export default function Footer() {
   return (
