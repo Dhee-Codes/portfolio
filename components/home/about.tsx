@@ -26,24 +26,26 @@ export const About = () => {
         </h2>
         <div className="text-base md:text-lg tracking-wide mb-12">
           <p className="mb-4">
-            My work starts from Figma designs and ends in production code in
-            Next.js, React and TypeScript. My internships have covered marketing
-            sites, dashboards and full web applications.
+            I build production web applications using Next.js, React, and
+            TypeScript, ranging from marketing sites to complex dashboards.
+            Whether working from Figma designs or architecting layouts from
+            scratch, I focus on turning ideas into fast, accessible user
+            interfaces.
           </p>
           <p className="mb-4">
-            Most of that work involved connecting interfaces to real backends.
-            I&apos;ve consumed REST APIs, implemented authentication with Google
-            OAuth, OTP verification and cookie-based sessions, and managed data
-            flow between server and client. Working through those integrations
-            is what drew me toward the rest of the stack.
+            Beyond the UI layer, I handle end-to-end API integration. I&apos;ve
+            consumed REST APIs, managed client-server data flow, and built
+            authentication systems using Google OAuth, OTP verification, and
+            cookie-based sessions. Working through these server-side touchpoints
+            is what drew me toward backend engineering.
           </p>
           <p>
-            I&apos;m interested in how an application fits together: how
-            services communicate, how data moves, and the decisions that keep a
-            system dependable as it grows. I&apos;m building toward full-stack
-            development while continuing to ship frontend work. I study Computer
-            Science at the University of Ibadan and graduate in 2027.
-          </p>
+            I&apos;m interested in how applications work as a whole: how
+            services communicate, how data moves, and how to keep growing
+            systems dependable. I&apos;m currently studying Computer Science at
+            the University of Ibadan (graduating 2027) while expanding my skill
+            set into full-stack development.
+          </p>    
         </div>
         <div className="flex flex-col lg:flex-row text-center gap-6">
           <LinkBtn

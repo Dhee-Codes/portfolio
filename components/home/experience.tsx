@@ -25,12 +25,12 @@ export const Experience = () => {
           >
             <div className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1">
               <h3 className="text-sz-md font-medium text-primary">
-                {job.company}
+                {job.role}
               </h3>
               <p className="text-sm text-text-muted">{job.period}</p>
             </div>
             <p className="mt-1 mb-4">
-              <span className="font-medium">{job.role}</span>{" "}
+              <span className="font-medium">{job.company}</span>{" "}
               <span className="text-sm text-text-muted">· {job.location}</span>
             </p>
             <p className="mb-4">{job.summary}</p>
