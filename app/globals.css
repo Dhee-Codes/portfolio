@@ -35,9 +35,9 @@
 }
 
 @theme {
-  --animate-hero-title: fade-up 0.8s ease-out 0.2s backwards;
+  --animate-hero-title: fade-up 0.6s ease-out 0.4s backwards;
   --animate-hero-text: fade-in 0.6s ease-out 1s backwards;
-  --animate-hero-cta: fade-in 0.6s ease-out 1.8s backwards;
+  --animate-hero-cta: fade-in 0.4s ease-out 1.8s backwards;
 
   @keyframes fade-up {
     from {
