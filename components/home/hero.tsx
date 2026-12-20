@@ -4,7 +4,7 @@ export const Hero = () => {
   return (
     <section className="min-h-screen flex flex-col justify-center items-center text-center px-5 pt-20 md:pt-22">
       <div className="md:max-w-[70%] flex flex-col items-center">
-        <h1 className="text-sz-xl mb-6 leading-tight max-w-[16ch] motion-safe:animate-hero-h1">
+        <h1 className="text-sz-xl mb-6 leading-tight max-w-[16ch] motion-safe:animate-hero-title">
           Aligning design precision with{" "}
           <span className="gradient-highlight">engineering intuition</span>
         </h1>

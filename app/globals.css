@@ -35,18 +35,27 @@
 }
 
 @theme {
-  --animate-hero-h1: hero-in 0.4s ease-out 0.4s both;
-  --animate-hero-text: hero-in 0.6s ease-out 1s both;
-  --animate-hero-cta: hero-in 0.8s ease-out 1.8s both;
+  --animate-hero-title: fade-up 0.8s ease-out 0.2s backwards;
+  --animate-hero-text: fade-in 0.6s ease-out 1s backwards;
+  --animate-hero-cta: fade-in 0.6s ease-out 1.8s backwards;
 
-  @keyframes hero-in {
+  @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(1.5rem);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 }
