@@ -97,9 +97,7 @@ export default async function ProjectDetails({
             <dl className="flex flex-col gap-4 mb-12">
               {facts.map((fact) => (
                 <div key={fact.label}>
-                  <dt className="text-md font-heading">
-                    {fact.label}
-                  </dt>
+                  <dt className="text-md font-heading">{fact.label}</dt>
                   <dd className="text-base">{fact.value}</dd>
                 </div>
               ))}
@@ -113,14 +111,16 @@ export default async function ProjectDetails({
 
           <h3 className="text-lg mb-4">Links</h3>
           <div className="flex flex-col gap-4">
-            <ExternalLinkBtn
-              href={project.myUrl}
-              label="Live Preview"
-              className="bg-primary/60"
-            />
+            {project.myUrl && (
+              <ExternalLinkBtn
+                href={project.myUrl}
+                label="Live Demo"
+                className="bg-primary/60"
+              />
+            )}
             {project.officialUrl && (
               <ExternalLinkBtn
-                label="Client Site"
+                label="Visit Site"
                 href={project.officialUrl}
                 className="el-shadow"
               />

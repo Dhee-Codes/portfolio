@@ -10,7 +10,7 @@ export interface Project {
   approach?: string;
   challenges?: string[];
   techStack: string[];
-  myUrl: string;
+  myUrl?: string;
   officialUrl?: string;
   githubUrl?: string;
   demoVideo?: string;
@@ -39,12 +39,8 @@ export const projects: Project[] = [
     ],
     approach:
       "The publication form is split into step screens because the rich-text editor is complex, with the token price set in the last step since content is written before its price is decided. Reading time is estimated from the word count and sent with the content on save.",
-    challenges: [
-      "Writing long-form content with tables and images made a single-page form unwieldy, so the form was restructured into steps.",
-      "The backend's community verification flow differed from the original product spec, so the review pages were designed around what the API supports.",
-    ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Tiptap"],
-    myUrl: "https://forpsie.myspaak.com",
+    officialUrl: "https://forpsie.myspaak.com",
     coverImage: "/images/projects/forpsie.png",
     featured: true,
     gallery: [
@@ -90,7 +86,7 @@ export const projects: Project[] = [
       "React Hook Form",
       "Zod",
     ],
-    myUrl: "https://elphsai.com",
+    officialUrl: "https://elphsai.com",
     coverImage: "/images/projects/elphs-ai.png",
     featured: true,
     gallery: [
@@ -119,7 +115,7 @@ export const projects: Project[] = [
       "Career dashboard showing skill gaps and roadmap progress",
     ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    myUrl: "https://upora.myspaak.com",
+    officialUrl: "https://upora.myspaak.com",
     coverImage: "/images/projects/upora-ai.png",
     featured: true,
     gallery: [
@@ -148,7 +144,7 @@ export const projects: Project[] = [
       "Dark theme with optimised imagery through next/image",
     ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    myUrl: "https://zentinalintelligence.com",
+    officialUrl: "https://zentinalintelligence.com",
     coverImage: "/images/projects/zentinal-intelligence.png",
     featured: true,
   },
@@ -166,7 +162,7 @@ export const projects: Project[] = [
       "Landing page with separate sign-up paths for innovators, tech talent and training institutions",
     ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    myUrl: "https://osip.decisionspaak.com",
+    officialUrl: "https://osip.decisionspaak.com",
     coverImage: "/images/projects/osip.png",
     featured: true,
   },
@@ -186,10 +182,6 @@ export const projects: Project[] = [
     ],
     approach:
       "The blog section was architected with dynamic routing and structured for future Sanity.io CMS integration, with the content pipeline to be connected after delivery. The site works with real client data, partner information, and agricultural imagery throughout.",
-    challenges: [
-      "No mobile designs were provided in the Figma, responsive layouts across all pages were designed and implemented independently.",
-      "Several design instructions were incomplete or absent, requiring judgment calls on component behavior, spacing, and interactive states.",
-    ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     myUrl: "https://nerstagric.vercel.app/",
     officialUrl: "https://nerstagric.com/",
@@ -213,10 +205,6 @@ export const projects: Project[] = [
     ],
     approach:
       "Category filtering is driven by URL search params, allowing filtered views to be bookmarked and shared without a global state manager. The 'Popular' category is a virtual filter, not a real data category, implemented using an isPopular flag and array reduction to group items dynamically. Route groups keep auth and main app layouts cleanly separated.",
-    challenges: [
-      "The Figma presented 'Popular' as a sibling category to food types, which would have produced a flat, confusing list. I implemented a grouped view that maintains menu structure while surfacing popular items correctly.",
-      "Synchronizing active category state with URL parameters required careful state initialization to avoid cascading renders during navigation.",
-    ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI"],
     myUrl: "https://chuks-kitchen-gamma.vercel.app/",
     githubUrl: "https://github.com/Dhee-codes/chuks-kitchen",
@@ -240,9 +228,6 @@ export const projects: Project[] = [
     ],
     approach:
       "The implementation prioritized multi-breakpoint layouts, fluid typography, and accessibility fundamentals including semantic HTML, proper heading hierarchy, and readable spacing. It was my first experience owning an entire codebase independently from design handoff to deployment.",
-    challenges: [
-      "No mobile designs were provided, all responsive layouts were designed and implemented independently across every page.",
-    ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     myUrl: "https://spryone.vercel.app/",
     coverImage: "/images/projects/spryone.png",
