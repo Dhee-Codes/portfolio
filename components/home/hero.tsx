@@ -18,14 +18,14 @@ export const Hero = () => {
         <div className="motion-safe:animate-hero-cta">
           <Link
             href="/#projects"
-            className="group relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-linear-to-br from-foreground via-foreground to-foreground/85 px-8 py-4 text-base font-semibold text-card shadow-lg shadow-foreground/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/20 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="group relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl border border-card/10 bg-linear-to-br from-foreground via-foreground to-foreground/85 px-8 py-4 text-base font-semibold text-card shadow-lg shadow-foreground/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/20 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             <span className="relative z-10">See my work</span>
 
             {/* Moving light streak */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -left-1/2 z-0 w-1/3 -skew-x-25 bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[500%]"
+              className="pointer-events-none absolute inset-y-0 -left-1/2 z-0 w-1/3 -skew-x-25 bg-linear-to-r from-transparent via-card/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[500%]"
             />
           </Link>
         </div>
