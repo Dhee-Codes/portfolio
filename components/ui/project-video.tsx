@@ -14,7 +14,15 @@ export const ProjectVideo = ({
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!reduceMotion) ref.current?.play().catch(() => {});
+    const video = ref.current;
+
+    if (!video || reduceMotion) return;
+
+    video.play().catch(() => {});
+
+    return () => {
+      video.pause();
+    };
   }, [reduceMotion]);
 
   return (
@@ -27,7 +35,7 @@ export const ProjectVideo = ({
       playsInline
       preload="metadata"
       controls={!!reduceMotion}
-      className="w-full h-full object-cover"
+      className="h-full w-full object-cover"
     />
   );
 };

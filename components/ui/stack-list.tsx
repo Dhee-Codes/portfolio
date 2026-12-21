@@ -10,7 +10,7 @@ interface StackListProps {
 
 export const StackList = ({ stack, variant = "badges" }: StackListProps) => {
   return (
-    <ul className="flex flex-wrap mt-auto gap-2">
+    <ul className="flex flex-wrap items-center gap-2">
       {stack.map((tech) => {
         const entry = techIcons[tech];
 
@@ -18,14 +18,10 @@ export const StackList = ({ stack, variant = "badges" }: StackListProps) => {
           if (!entry) return null;
 
           return (
-            <li
-              key={tech}
-              title={tech}
-              className="flex items-center justify-center w-8 h-8 rounded-md bg-card"
-            >
+            <li key={tech} title={tech}>
               <Icon
                 icon={entry.icon}
-                className={`w-5 h-5 ${entry.invert ? "dark:invert" : ""}`}
+                className={`size-5 ${entry.invert ? "dark:invert" : ""}`}
               />
               <span className="sr-only">{tech}</span>
             </li>
@@ -35,7 +31,7 @@ export const StackList = ({ stack, variant = "badges" }: StackListProps) => {
         return (
           <li
             key={tech}
-            className="text-xs px-3 py-1 bg-primary-shade text-accent dark:text-primary-off font-bold rounded-md"
+            className="rounded-md bg-card/70 px-3 py-1.5 text-xs text-text-muted"
           >
             {tech}
           </li>

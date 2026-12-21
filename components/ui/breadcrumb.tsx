@@ -11,14 +11,14 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
-    <nav className="flex items-center gap-2 text-sm md:text-base mb-8">
+    <nav className="flex items-center gap-2 text-sm mb-4">
       {items.map((item, index) => (
         <span key={index} className="flex items-center gap-2">
           {index > 0 && <span className="opacity-50">/</span>}
           {item.href ? (
             <Link
               href={item.href}
-              className="hover:text-accent transition-colors duration-300"
+              className="hover:text-primary/90 transition-colors"
             >
               {item.label}
             </Link>

@@ -12,50 +12,61 @@ export const Experience = () => {
 
   return (
     <SectionShell id="experience" header="Experience">
-      <div className="flex flex-col gap-6">
-        {experience.map((job) => (
-          <motion.article
-            key={`${job.company}-${job.period}`}
-            className="bg-card rounded-2xl p-6 shadow-lg"
-            variants={fadeUp}
-            initial={prefersReducedMotion ? "visible" : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1">
-              <h3 className="text-sz-md font-medium text-primary">
-                {job.role}
-              </h3>
-              <p className="text-sm text-text-muted">{job.period}</p>
-            </div>
-            <p className="mt-1 mb-4">
-              <span className="font-medium">{job.company}</span>{" "}
-              <span className="text-sm text-text-muted">· {job.location}</span>
-            </p>
-            <p className="mb-4">{job.summary}</p>
+      <div className="divide-y divide-primary">
+        {experience.map((job) => {
+          const relatedProjects = (job.projectSlugs ?? [])
+            .map((slug) => getProjectBySlug(slug))
+            .filter((project) => project !== undefined);
 
-            {job.projectSlugs && (
-              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                {job.projectSlugs.map((slug) => {
-                  const project = getProjectBySlug(slug);
-                  if (!project) return null;
+          return (
+            <motion.article
+              key={`${job.company}-${job.period}`}
+              className="grid gap-4 py-7 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8"
+              variants={fadeUp}
+              initial={prefersReducedMotion ? "visible" : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="min-w-0">
+                <h3 className="text-sz-md font-medium text-primary">
+                  {job.role}
+                </h3>
 
-                  return (
-                    <li key={slug}>
+                <p className="mt-1 text-sm">
+                  <span className="font-medium">{job.company}</span>
+                  <span className="text-text-muted"> · {job.location}</span>
+                </p>
+
+                <p className="mt-3 max-w-2xl leading-relaxed text-text-muted">
+                  {job.summary}
+                </p>
+
+                {relatedProjects.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                    <span className="text-xs text-text-muted">
+                      Related projects
+                    </span>
+
+                    {relatedProjects.map((project) => (
                       <Link
-                        href={`/projects/${slug}`}
-                        className="text-primary underline underline-offset-4"
+                        key={project.slug}
+                        href={`/projects/${project.slug}`}
+                        className="text-primary underline underline-offset-4 transition-colors hover:text-primary/70"
                       >
                         {project.title}
                       </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </motion.article>
-        ))}
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <p className="text-sm text-text-muted md:whitespace-nowrap md:pt-1">
+                {job.period}
+              </p>
+            </motion.article>
+          );
+        })}
       </div>
     </SectionShell>
   );
