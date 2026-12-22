@@ -421,7 +421,7 @@ export const projects: Project[] = [
     liveUrl: "https://nerstagric.vercel.app/",
 
     coverImage: "/images/projects/nerstagric.png",
-    featured: false,
+    featured: true,
   },
 
   {
@@ -480,7 +480,7 @@ export const projects: Project[] = [
     repositoryUrl: "https://github.com/Dhee-codes/chuks-kitchen",
 
     coverImage: "/images/projects/chuks-kitchen.png",
-    featured: true,
+    featured: false,
   },
 
   {
@@ -542,6 +542,18 @@ export const projects: Project[] = [
     featured: false,
   },
 ];
+
+export const projectStatusLabels = {
+  "in-development": "In Development",
+  completed: "Completed",
+  discontinued: "Discontinued",
+} as const;
+
+export const projectStatusStyles = {
+  "in-development": "text-amber-600 dark:text-amber-400",
+  completed: "text-blue-600 dark:text-blue-400",
+  discontinued: "text-text-muted",
+} as const;
 
 export function getFeaturedProjects() {
   return projects.filter((p) => p.featured).slice(0, 6);

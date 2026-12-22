@@ -1,19 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/lib/projects";
+import { projectStatusLabels, projectStatusStyles, type Project } from "@/lib/projects";
 import { StackList } from "./stack-list";
-
-const projectStatusLabels = {
-  "in-development": "In Development",
-  completed: "Completed",
-  discontinued: "Discontinued",
-} as const;
-
-const projectStatusStyles = {
-  "in-development": "text-amber-600",
-  completed: "text-blue-600",
-  discontinued: "text-text-muted",
-} as const;
 
 export const ProjectCard = ({ project }: { project: Project }) => {
   const technologies = project.architecture.technologies.flatMap(

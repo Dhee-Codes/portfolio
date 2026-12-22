@@ -14,7 +14,7 @@ export const experience: Experience[] = [
     location: "Remote",
     period: "Jul 2026 to Dec 2026",
     summary:
-      "Served as the frontend developer across the company's web products, building and shipping interfaces for an AI career platform, a university admissions platform, a creator publishing platform and several public websites, and connecting them to backend services. Also contributed to the company's existing production website. Most notable work: the creator publishing platform's rich-text editor and the admissions platform's authentication.",
+      "Developed frontend interfaces across the company's web products, including an AI career platform, a university admissions platform, a creator publishing platform and public-facing websites. Integrated application workflows with backend services and contributed to the company's existing production website. Key contributions included a rich-text publishing editor and authentication workflows.",
     projectSlugs: [
       "forpsie",
       "elphs-ai",
@@ -29,7 +29,7 @@ export const experience: Experience[] = [
     location: "Remote",
     period: "Feb 2026 to Apr 2026",
     summary:
-      "Worked from a detailed Figma specification to build the customer-facing frontend of a food ordering platform, with a focus on a clean, modular structure.",
+      "Built a responsive food-ordering prototype from a detailed Figma specification, implementing five pages and URL-driven menu filtering within a modular Next.js structure.",
     projectSlugs: ["chuks-kitchen"],
   },
   {

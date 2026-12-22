@@ -10,9 +10,8 @@ export const Hero = () => {
         </h1>
 
         <p className="flex flex-wrap text-sz-md leading-[1.2] justify-center font-medium max-w-[60ch] mb-12 md:mb-16 motion-safe:animate-hero-text">
-          I&apos;m Divine Obiorah, a Frontend developer working with Next.js,
-          React and TypeScript, building responsive, accessible interfaces for
-          production web apps.
+          Frontend developer building accessible, responsive interfaces for the
+          web.
         </p>
 
         <div className="motion-safe:animate-hero-cta">

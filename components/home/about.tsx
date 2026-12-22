@@ -26,26 +26,18 @@ export const About = () => {
         </h2>
         <div className="text-base md:text-lg tracking-wide mb-12">
           <p className="mb-4">
-            I build production web applications using Next.js, React, and
-            TypeScript, ranging from marketing sites to complex dashboards.
-            Whether working from Figma designs or architecting layouts from
-            scratch, I focus on turning ideas into fast, accessible user
-            interfaces.
-          </p>
-          <p className="mb-4">
-            Beyond the UI layer, I handle end-to-end API integration. I&apos;ve
-            consumed REST APIs, managed client-server data flow, and built
-            authentication systems using Google OAuth, OTP verification, and
-            cookie-based sessions. Working through these server-side touchpoints
-            is what drew me toward backend engineering.
+            I build responsive, accessible web applications with an emphasis on
+            usability, performance, and thoughtful interface design. I enjoy
+            turning product requirements and design concepts into well-crafted
+            experiences that work across devices and meet real user needs.
           </p>
           <p>
-            I&apos;m interested in how applications work as a whole: how
-            services communicate, how data moves, and how to keep growing
-            systems dependable. I&apos;m currently studying Computer Science at
-            the University of Ibadan (graduating 2027) while expanding my skill
-            set into full-stack development.
-          </p>    
+            I&apos;m currently pursuing a degree in Computer Science at the
+            University of Ibadan, with graduation expected in 2027. Through
+            internships and personal projects, I&aposve gained experience
+            working on production applications and developing solutions across
+            different stages of the product development process.
+          </p>
         </div>
         <div className="flex flex-col lg:flex-row text-center gap-6">
           <LinkBtn

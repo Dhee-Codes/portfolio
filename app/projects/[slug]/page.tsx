@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import Breadcrumb from "@/components/ui/breadcrumb";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { getProjectBySlug, projects, projectStatusLabels, projectStatusStyles } from "@/lib/projects";
 import { ExternalLinkBtn } from "@/components/ui/button";
 import { ProjectVideo } from "@/components/ui/project-video";
 import { StackList } from "@/components/ui/stack-list";
@@ -36,18 +36,6 @@ export async function generateMetadata({
     description: project.summary,
   };
 }
-
-const projectStatusLabels = {
-  "in-development": "In Development",
-  completed: "Completed",
-  discontinued: "Discontinued",
-} as const;
-
-const projectStatusStyles = {
-  "in-development": "text-amber-600",
-  completed: "text-blue-600",
-  discontinued: "text-text-muted",
-} as const;
 
 function Section({
   title,
