@@ -11,7 +11,11 @@ export const Experience = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <SectionShell id="experience" header="Experience">
+    <SectionShell
+      id="experience"
+      index="Experience"
+      header="Where I've worked."
+    >
       <div className="divide-y divide-primary">
         {experience.map((job) => {
           const relatedProjects = (job.projectSlugs ?? [])

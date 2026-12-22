@@ -11,9 +11,9 @@ const techGroups = [
     group: "Frameworks & Libraries",
     techs: ["Next.js", "React", "Framer Motion"],
   },
-  { group: "UI & Styling", techs: ["Tailwind CSS", "Shadcn UI"] },
+  { group: "Styling & UI", techs: ["Tailwind CSS", "Shadcn UI"] },
   {
-    group: "Tools & Workflow",
+    group: "Tools",
     techs: ["Git", "GitHub", "Figma", "VS Code", "Linux"],
   },
 ];
@@ -36,10 +36,17 @@ export const TechStack = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <SectionShell id="tech-stack" header="Technologies">
+    <SectionShell
+      id="tech-stack"
+      index="Technologies"
+      header="Tools I work with."
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {techGroups.map((group) => (
-          <div key={group.group} className="bg-card rounded-2xl p-6 shadow-lg">
+          <div
+            key={group.group}
+            className="bg-card/60 rounded-2xl p-6 shadow-lg"
+          >
             <h3 className="text-sz-md font-medium mb-4 text-primary">
               {group.group}
             </h3>

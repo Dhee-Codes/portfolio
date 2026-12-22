@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projectStatusLabels, projectStatusStyles, type Project } from "@/lib/projects";
+import { type Project } from "@/lib/projects";
 import { StackList } from "./stack-list";
 
 export const ProjectCard = ({ project }: { project: Project }) => {
@@ -26,17 +26,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="text-xl text-foreground">{project.title}</h3>
-
-          <span
-            className={`shrink-0 text-xs font-medium ${
-              projectStatusStyles[project.projectStatus]
-            }`}
-          >
-            {projectStatusLabels[project.projectStatus]}
-          </span>
-        </div>
+        <h3 className="text-xl text-foreground">{project.title}</h3>
 
         <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-text-muted">
           {project.summary}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { getFeaturedProjects } from "@/lib/projects";
 import { SectionShell } from "./section-shell";
 import { ProjectCard } from "../ui/project-card";
@@ -13,10 +14,14 @@ export const Projects = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <SectionShell id="projects" header="Selected Works">
+    <SectionShell
+      id="projects"
+      index="Selected Works"
+      header="Things I've built."
+    >
       <div
         id="projects"
-        className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-16 mb-16"
+        className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 mb-16"
       >
         {featured.map((project, index) => (
           <motion.div
@@ -35,8 +40,9 @@ export const Projects = () => {
       <div className="flex justify-center">
         <LinkBtn
           href="/projects"
-          label="View more projects"
+          label="View all projects"
           className="max-sm:w-full bg-primary"
+          Icon={ArrowRight}
         />
       </div>
     </SectionShell>

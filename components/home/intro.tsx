@@ -4,8 +4,9 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { LinkBtn, DownloadBtn } from "../ui/button";
 import { fadeLeft, fadeRight } from "@/lib/motionVariants";
+import { Phone } from "lucide-react";
 
-export const About = () => {
+export const Intro = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -21,40 +22,40 @@ export const About = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-sz-lg mb-6 leading-tight">
+        <h1 className="text-sz-lg mb-1 leading-tight">Divine Obiorah</h1>
+        <h2 className="text-sz-md mb-6 leading-tight">
           Frontend <span className="gradient-highlight">Developer</span>
         </h2>
         <div className="text-base md:text-lg tracking-wide mb-12">
           <p className="mb-4">
-            I build responsive, accessible web applications with an emphasis on
-            usability, performance, and thoughtful interface design. I enjoy
-            turning product requirements and design concepts into well-crafted
-            experiences that work across devices and meet real user needs.
+            I build accessible user interfaces for the web. I enjoy turning product
+            requirements and design concepts into responsive, intuitive web apps
+            that meet real user needs.
           </p>
           <p>
-            I&apos;m currently pursuing a degree in Computer Science at the
-            University of Ibadan, with graduation expected in 2027. Through
-            internships and personal projects, I&aposve gained experience
-            working on production applications and developing solutions across
-            different stages of the product development process.
+            I&apos;m currently studying Computer Science at the University of
+            Ibadan, graduating in 2027. I&apos;ve worked on production
+            applications and contributed at different stages of product
+            development, from early ideas to working features.
           </p>
         </div>
         <div className="flex flex-col lg:flex-row text-center gap-6">
           <LinkBtn
-            href="#projects"
-            label="View my projects"
+            href="#contact"
+            label="Contact Me"
             className="bg-primary"
+            Icon={Phone}
           />
           <DownloadBtn
             href="/docs/Divine_E._Obiorah.pdf"
-            label="Download Resume"
+            label="My Resume"
             className="bg-foreground"
           />
         </div>
       </motion.div>
 
       <motion.div
-        className="flex justify-center items-center order-first md:order-0"
+        className="flex justify-center items-center"
         variants={fadeRight}
         initial={prefersReducedMotion ? "visible" : "hidden"}
         whileInView="visible"
@@ -66,7 +67,7 @@ export const About = () => {
           alt="Divine Obiorah"
           width={300}
           height={300}
-          className="md:w-4/5 rounded-full el-shadow"
+          className="md:w-5/7 rounded-full el-shadow"
         />
       </motion.div>
     </section>

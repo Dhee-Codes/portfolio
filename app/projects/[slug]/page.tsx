@@ -3,14 +3,13 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   CheckCircle2,
-  CircleDot,
   Code2,
   GitBranch,
   Layers3,
 } from "lucide-react";
 
 import Breadcrumb from "@/components/ui/breadcrumb";
-import { getProjectBySlug, projects, projectStatusLabels, projectStatusStyles } from "@/lib/projects";
+import { getProjectBySlug, projects } from "@/lib/projects";
 import { ExternalLinkBtn } from "@/components/ui/button";
 import { ProjectVideo } from "@/components/ui/project-video";
 import { StackList } from "@/components/ui/stack-list";
@@ -103,20 +102,6 @@ export default async function ProjectDetails({
         <p className="mx-auto max-w-[65ch] text-sz-md text-text-muted">
           {project.summary}
         </p>
-
-        <div
-          className={`mt-6 inline-flex items-center gap-2 text-sm font-medium ${
-            projectStatusStyles[project.projectStatus]
-          }`}
-        >
-          {project.projectStatus === "completed" ? (
-            <CheckCircle2 className="size-4" />
-          ) : (
-            <CircleDot className="size-4" />
-          )}
-
-          {projectStatusLabels[project.projectStatus]}
-        </div>
       </header>
 
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-3 lg:gap-x-16">

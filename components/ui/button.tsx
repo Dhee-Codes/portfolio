@@ -1,23 +1,30 @@
 import Link from "next/link";
-import { ArrowRight, Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, LucideIcon } from "lucide-react";
 
-const btnStyles = "flex justify-center items-center gap-4 text-card text-base font-semibold text-nowrap rounded-xl px-12 py-4 hover:scale-105 transition-transform duration-300";
+const baseBtnStyles =
+  "flex justify-center items-center text-card text-base font-semibold text-nowrap rounded-xl hover:scale-105 transition-transform duration-300";
 
 export const LinkBtn = ({
   href,
   onClick,
   label,
-  className,
+  className = "",
+  Icon,
 }: {
   href: string;
   onClick?: (e: React.MouseEvent) => void;
   label: string;
-  className: string;
+  className?: string;
+  Icon: LucideIcon;
 }) => {
   return (
-    <Link href={href} onClick={onClick} className={`${btnStyles} ${className}`}>
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`${baseBtnStyles} px-10 py-3 ${className}`}
+    >
       {label}
-      <ArrowRight className="size-[1.2em]" />
+      <Icon className="size-[1.2em]" />
     </Link>
   );
 };
@@ -25,15 +32,27 @@ export const LinkBtn = ({
 export const DownloadBtn = ({
   href,
   label,
-  className,
+  hideLabel = false,
+  className = "",
 }: {
   href: string;
   label: string;
-  className: string;
+  hideLabel?: boolean;
+  className?: string;
 }) => {
+  const responsiveStyles = hideLabel
+    ? "p-2 md:px-10 md:py-3 md:gap-4"
+    : "px-10 py-3 gap-4";
+
   return (
-    <Link href={href} download className={`${btnStyles} ${className}`}>
-      {label}
+    <Link
+      href={href}
+      download
+      className={`${baseBtnStyles} ${responsiveStyles} ${className}`}
+    >
+      <span className={hideLabel ? "sr-only md:not-sr-only" : undefined}>
+        {label}
+      </span>
       <Download className="size-[1.2em]" />
     </Link>
   );
