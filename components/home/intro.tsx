@@ -20,7 +20,7 @@ export const Intro = () => {
         initial={prefersReducedMotion ? "visible" : "hidden"}
         whileInView="visible"
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.4 }}
       >
         <h1 className="text-sz-lg mb-1 leading-tight">Divine Obiorah</h1>
         <h2 className="text-sz-md mb-6 leading-tight">
@@ -60,13 +60,14 @@ export const Intro = () => {
         initial={prefersReducedMotion ? "visible" : "hidden"}
         whileInView="visible"
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.4 }}
       >
         <Image
           src="/images/profile.png"
           alt="Divine Obiorah"
           width={300}
           height={300}
+          loading="eager"
           className="md:w-5/7 rounded-full el-shadow"
         />
       </motion.div>

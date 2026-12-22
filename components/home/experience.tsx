@@ -30,7 +30,7 @@ export const Experience = () => {
               initial={prefersReducedMotion ? "visible" : "hidden"}
               whileInView="visible"
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="min-w-0">
                 <h3 className="text-sz-md font-medium text-primary">
