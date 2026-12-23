@@ -203,7 +203,7 @@ export default async function ProjectDetails({
 
         {/* Technical sidebar */}
         <aside className="min-w-0 lg:col-start-3 lg:row-start-1 lg:row-span-2">
-          <div className="flex flex-col gap-12 lg:sticky lg:top-24">
+          <div className="flex flex-col gap-12 lg:sticky lg:top-24 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:pb-8">
             {/* Architecture */}
             <section>
               <div className="mb-4 flex items-center gap-2">

@@ -21,7 +21,7 @@ export const LinkBtn = ({
     <Link
       href={href}
       onClick={onClick}
-      className={`${baseBtnStyles} px-10 py-3 ${className}`}
+      className={`${baseBtnStyles} gap-4 px-10 py-3 ${className}`}
     >
       {label}
       <Icon className="size-[1.2em]" />
