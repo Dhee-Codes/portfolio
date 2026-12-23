@@ -45,7 +45,7 @@ export const DownloadBtn = ({
     : "px-10 py-3 gap-4";
 
   return (
-    <Link
+    <a
       href={href}
       download
       className={`${baseBtnStyles} ${responsiveStyles} ${className}`}
@@ -54,7 +54,7 @@ export const DownloadBtn = ({
         {label}
       </span>
       <Download className="size-[1.2em]" />
-    </Link>
+    </a>
   );
 };
 
